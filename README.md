@@ -1,12 +1,12 @@
 # Dot Host
 
-Serve a website from a Kode Dot over Wi-Fi. Scan the address with your phone, press a button on the Dot and watch the counter change in your browser. The page lives in the firmware, so you can use it without an internet connection or a computer.
+Dot Host is a [reusable ESP-IDF web server component](components/dot_host/README.md) with a Kode Dot demo. The demo serves a website over Wi-Fi. Scan the address with your phone, press a button on the Dot and watch the counter change in your browser. The page lives in the firmware, so you can use it without an internet connection or a computer.
 
 <p align="center"><img src="appdata/screenshots/1.png" alt="Start the server on saved Wi-Fi" width="29%"> <img src="appdata/screenshots/2.png" alt="Change the counter or stop hosting" width="29%"> <img src="appdata/screenshots/3.png" alt="Scan a QR code to open the website" width="29%"></p>
 
 **Simulator previews.** These show a sample address. Use the address on your own Dot. This independent source project is awaiting physical testing.
 
-## What you need
+## What you need for the demo
 
 - A Kode Dot running kodeOS with Wi-Fi enabled and a trusted network saved. Without Wi-Fi, hosting stays off. No microSD card or additional module is required.
 - A phone or computer on the same network with a modern browser. You can still change the local counter without a browser. A phone hotspot works only if it allows access to connected devices.
@@ -72,25 +72,19 @@ Open [the local preview](http://127.0.0.1:8766/) on this computer. The preview u
 
 Replace `www/index.html`, add your CSS and scripts under `www/`, and run the build again. All supported files in that folder become public, including nested files. Use ASCII filenames with letters, digits, dots, underscores or dashes. The [asset generator](components/dot_host/embed.py) lists the supported extensions and rejects hidden files, symlinks and unrecognized types. URLs are exact and case sensitive. Only the root maps to an index file automatically.
 
-To reuse the component in another ESP-IDF app, copy `components/dot_host/` and a project-level `www/` folder. Add `dot_host` to the consuming component's `PRIV_REQUIRES`. Once your app has a Wi-Fi address, call from a worker task.
+## Use the library in another project
 
-```c
-#include "dot_host.h"
+Follow the [component guide](components/dot_host/README.md) to add the library to a plain ESP-IDF project. Supply your own `www/` folder, connect to the network and call `dot_host_start(NULL)` for a static site. An optional callback provides your own JSON at `GET /api/status`. Call `dot_host_stop()` from the same worker task when finished.
 
-// Start a static site.
-esp_err_t rc = dot_host_start(NULL);
-// Later, from the same worker, stop it.
-if (rc == ESP_OK) rc = dot_host_stop();
-```
+| Library | Demo application |
+|---|---|
+| [components/dot_host](components/dot_host/) packages web assets, serves files and handles the optional JSON callback. | [main](main/) manages saved Wi-Fi, display, QR code, buttons and counter state. [www](www/) contains the example client. |
 
-To add a read-only API, pass a callback instead of NULL. The callback runs on the HTTP task and returns the JSON byte count. Keep the result below 512 bytes and use a snapshot of shared state. The [example](main/app_main.c) uses an atomic counter. The browser reads `GET /api/status` and receives, for example, `{"value":42,"uptime":61}`. Uptime is seconds since this server session began.
-
-### AstroHopper
-
-The component can be linked into AstroHopper to share a catalog or live pointing information on a local network. Running this standalone example does not run AstroHopper at the same time. Automatic phone location and Web Bluetooth generally require a [secure browser context](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts). Keep an HTTPS option for those features.
+The counter and uptime fields belong to the example. Each application defines its own schema. Browser features such as geolocation and Web Bluetooth generally require a [secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts).
 
 ## Tested
 
+- With ESP-IDF active, run `python3 tests/test_component.py` to build an independent consumer using its own site.
 - `./test.sh` builds the LVGL screens and checks their bounds against the curved glass. It decodes the rendered QR code when libzbar is installed and tests the asset generator and loopback HTTP responses. Run after fetching the IDF dependencies. Requires CMake, Ninja, a host C/C++ toolchain and Python 3.
 - With the preview running, use `node tests/browser.cjs` with Playwright and Chromium installed. The optional `CHROME` variable selects a Chromium executable. Tests cover widths of 320, 390 and 800 pixels, changing values, tab visibility, disconnection and recovery.
 - `python3 tests/check_firmware.py` validates the built image without connecting a device.
