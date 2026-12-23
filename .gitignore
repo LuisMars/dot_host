@@ -1,0 +1,11 @@
+/build/
+/build-sim/
+/managed_components/
+/sdkconfig
+/sdkconfig.old
+__pycache__/
+node_modules/
+.env
+.env.*
+*.key
+*.pem

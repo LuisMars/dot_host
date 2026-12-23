@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+  background: #060b0f;
+  color: #e0eaee;
+  font: 17px/1.5 system-ui,sans-serif;
+  --line: #253640;
+  --accent: #7aded4;
+  --muted: #9cadb6;
+}
+body { margin: 0 }
+main { margin: auto; padding: 0 clamp(18px,6vw,42px); max-width: 470px }
+header, dl div, footer { display: flex; align-items: center }
+header { gap: 12px; height: 84px; border-bottom: 1px solid var(--line); font-size: 1.15rem }
+svg { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+#state { margin-left: auto; font-size: .9rem; color: var(--accent) }
+h1 { margin: clamp(24px,6vh,60px) 0 0; font-size: 1.35rem; font-weight: 500 }
+output { display: block; margin: .1em 0; color: var(--accent); font-size: clamp(62px,21vw,118px); font-weight: 620; line-height: 1.1; letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+p,footer { color: var(--muted) }
+dl { margin-top: 30px }
+dl div,footer { justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--line) }
+kbd { display: inline-block; min-width: 32px; text-align: center; padding: 2px; font: 1rem/1.65 system-ui,sans-serif; border-radius: 6px; border: 1px solid #39515c; background: #18272e }
+dd { margin: 0 0 0 8px; text-align: right }
+footer { font-size: .92rem; font-variant-numeric: tabular-nums }
+body.offline #state { color: #f0b879 }

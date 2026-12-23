@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Dot Host</title>
+  <rect x="12" y="12" width="488" height="488" rx="145" fill="#102b32"/>
+  <g fill="none" stroke="#7aded4" stroke-width="31" stroke-linecap="round">
+    <path d="M109 170a214 214 0 0 1 294 0M166 226a132 132 0 0 1 180 0"/>
+  </g>
+  <rect x="86" y="278" width="340" height="130" rx="42" fill="#e0eaee"/>
+  <circle cx="157" cy="343" r="22" fill="#102b32"/>
+  <path d="M258 343H357" stroke="#102b32" stroke-width="26" stroke-linecap="round"/>
+</svg>
